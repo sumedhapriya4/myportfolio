@@ -1,0 +1,570 @@
+
+/* ==============================
+   THEME COLORS - DARK MODE ONLY
+================================= */
+
+:root {
+    --bg-color: #171525;
+    --nav-color: #25213B;
+    --text-color: #F5F3FF;
+    --secondary-text: #C4B5FD;
+    --accent-color: #A78BFA;
+    --card-color: #29243D;
+    --border-color: #49415D;
+}
+
+
+/* ==============================
+   GENERAL STYLING
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: Arial, Helvetica, sans-serif;
+    padding: 20px;
+}
+
+
+/* ==============================
+   NAVIGATION BAR
+================================= */
+
+.navigation-bar {
+    background-color: var(--nav-color);
+    padding: 20px;
+    border-radius: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+nav a {
+    color: var(--text-color);
+    text-decoration: none;
+    font-size: 15px;
+    transition: 0.3s ease;
+}
+
+nav a:hover {
+    color: var(--accent-color);
+    transform: translateY(-4px);
+}
+
+
+/* ==============================
+   HERO SECTION
+================================= */
+
+.hero-section {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 50px;
+    min-height: 85vh;
+    padding: 40px;
+}
+
+.hero-content {
+    max-width: 600px;
+    flex: 1;
+}
+
+.hero-content h2 {
+    color: var(--secondary-text);
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.hero-content h1 {
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+.hero-content h1 span {
+    color: var(--accent-color);
+}
+
+.hero-content h3 {
+    color: var(--secondary-text);
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    line-height: 1.8;
+    margin-bottom: 25px;
+    color: var(--secondary-text);
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+
+/* ==============================
+   PROFILE IMAGE SLIDESHOW
+================================= */
+
+.hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.profile-slider {
+    position: relative;
+    width: 350px;
+    height: 430px;
+    border-radius: 25px;
+    overflow: hidden;
+    border: 3px solid var(--accent-color);
+    box-shadow: 0 10px 30px rgba(167,139,250,0.25);
+    animation: floatImage 3s ease-in-out infinite;
+}
+
+.profile-photo {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    opacity: 0;
+}
+
+.photo-one {
+    animation: fadeOne 8s infinite;
+}
+
+.photo-two {
+    animation: fadeTwo 8s infinite;
+}
+
+@keyframes fadeOne {
+    0%, 45% {
+        opacity: 1;
+    }
+
+    50%, 95% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeTwo {
+    0%, 45% {
+        opacity: 0;
+    }
+
+    50%, 95% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+@keyframes floatImage {
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+
+/* ==============================
+   COMMON SECTION STYLING
+================================= */
+
+.section-box {
+    background-color: var(--card-color);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 40px;
+    margin: 60px auto;
+    max-width: 1100px;
+}
+
+.section-box h1 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 35px;
+    color: var(--text-color);
+}
+
+
+/* ==============================
+   ABOUT SECTION
+================================= */
+
+.about-section {
+    max-width: 900px;
+    text-align: center;
+}
+
+.about-section p {
+    max-width: 750px;
+    margin: auto;
+    line-height: 1.9;
+    font-size: 17px;
+    color: var(--secondary-text);
+}
+
+
+/* ==============================
+   EDUCATION SECTION
+================================= */
+
+.education-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.education-card {
+    background-color: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 15px;
+    padding: 25px;
+    text-align: center;
+    transition: 0.3s ease;
+}
+
+.education-card h3 {
+    color: var(--accent-color);
+    margin-bottom: 12px;
+}
+
+.education-card h4 {
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.education-card p {
+    color: var(--secondary-text);
+    line-height: 1.8;
+}
+
+.education-card span {
+    display: inline-block;
+    margin-top: 12px;
+    color: var(--accent-color);
+    font-weight: bold;
+}
+
+.education-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--accent-color);
+    box-shadow: 0 10px 25px rgba(167,139,250,0.2);
+}
+
+
+/* ==============================
+   SKILLS SECTION
+================================= */
+
+.skills-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.skill-card {
+    background-color: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+    transition: 0.3s ease;
+}
+
+.skill-card h3 {
+    color: var(--accent-color);
+    margin-bottom: 12px;
+}
+
+.skill-card p {
+    color: var(--secondary-text);
+}
+
+.skill-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(167,139,250,0.2);
+    border-color: var(--accent-color);
+}
+
+
+/* ==============================
+   HOBBIES SECTION
+================================= */
+
+.hobbies-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.hobby-card {
+    background-color: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 15px;
+    padding: 25px 15px;
+    text-align: center;
+    transition: 0.3s ease;
+}
+
+.hobby-card span {
+    font-size: 35px;
+}
+
+.hobby-card h3 {
+    color: var(--accent-color);
+    margin: 15px 0;
+}
+
+.hobby-card p {
+    color: var(--secondary-text);
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.hobby-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--accent-color);
+    box-shadow: 0 10px 25px rgba(167,139,250,0.2);
+}
+
+
+/* ==============================
+   PROJECTS SECTION
+================================= */
+
+.projects-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.project-card {
+    background-color: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    min-height: 250px;
+    transition: 0.3s ease;
+}
+
+.project-card h2 {
+    font-size: 21px;
+    color: var(--accent-color);
+}
+
+.project-card p {
+    color: var(--secondary-text);
+    line-height: 1.7;
+}
+
+.project-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: auto;
+}
+
+.project-tech span {
+    background-color: var(--nav-color);
+    color: var(--secondary-text);
+    padding: 8px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--accent-color);
+    box-shadow: 0 10px 30px rgba(167,139,250,0.2);
+}
+
+
+/* ==============================
+   CONTACT SECTION
+================================= */
+
+.contact-section {
+    max-width: 750px;
+    text-align: center;
+}
+
+.contact-intro {
+    color: var(--secondary-text);
+    margin-bottom: 30px;
+    line-height: 1.7;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    gap: 12px;
+}
+
+.contact-form label {
+    color: var(--text-color);
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 14px;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s ease;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 10px rgba(167,139,250,0.2);
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+.contact-form button {
+    margin-top: 15px;
+    align-self: center;
+}
+
+
+/* ==============================
+   FOOTER
+================================= */
+
+footer {
+    text-align: center;
+    padding: 30px 10px;
+    color: var(--secondary-text);
+    line-height: 2;
+    border-top: 1px solid var(--border-color);
+    margin-top: 50px;
+}
+
+
+/* ==============================
+   MOBILE RESPONSIVENESS
+================================= */
+
+@media (max-width: 768px) {
+
+    body {
+        padding: 12px;
+    }
+
+    .navigation-bar {
+        border-radius: 20px;
+        padding: 18px;
+    }
+
+    nav {
+        gap: 18px;
+    }
+
+    .hero-section {
+        flex-direction: column;
+        padding: 30px 15px;
+        text-align: center;
+        gap: 40px;
+    }
+
+    .hero-content h1 {
+        font-size: 38px;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .profile-slider {
+        width: 280px;
+        height: 350px;
+    }
+
+    .section-box {
+        padding: 25px 18px;
+        margin: 35px auto;
+    }
+
+    .education-container {
+        grid-template-columns: 1fr;
+    }
+
+    .skills-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hobbies-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .projects-container {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 450px) {
+
+    .skills-container,
+    .hobbies-container {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
